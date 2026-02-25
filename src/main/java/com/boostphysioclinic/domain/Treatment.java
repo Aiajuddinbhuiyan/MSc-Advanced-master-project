@@ -1,4 +1,4 @@
-package com.boostphysioclinic;
+package com.boostphysioclinic.domain;
 
 public class Treatment {
     private String name;

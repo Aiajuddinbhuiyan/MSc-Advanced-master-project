@@ -1,4 +1,8 @@
-package com.boostphysioclinic;
+package com.boostphysioclinic.ui;
+
+import com.boostphysioclinic.application.BookingSystem;
+import com.boostphysioclinic.domain.Patient;
+import com.boostphysioclinic.domain.Physiotherapist;
 
 import java.util.List;
 import java.util.Scanner;

@@ -1,5 +1,8 @@
-package com.boostphysioclinic;
+package com.boostphysioclinic.application;
 
+import com.boostphysioclinic.domain.Appointment;
+import com.boostphysioclinic.domain.Patient;
+import com.boostphysioclinic.domain.Physiotherapist;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

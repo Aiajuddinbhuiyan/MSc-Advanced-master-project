@@ -1,7 +1,11 @@
-package com.boostphysioclinic;
+package com.boostphysioclinic.application;
+
+import com.boostphysioclinic.domain.Appointment;
+import com.boostphysioclinic.domain.Patient;
+import com.boostphysioclinic.domain.Physiotherapist;
+import com.boostphysioclinic.domain.Treatment;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 public class BookingSystem {
     private List<Patient> patients;

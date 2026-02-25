@@ -44,7 +44,7 @@
                 <configuration>
                     <archive>
                         <manifest>
-                            <mainClass>com.boostphysioclinic.Main</mainClass>
+                            <mainClass>com.boostphysioclinic.ui.Main</mainClass>
                         </manifest>
                     </archive>
                     <descriptorRefs>
