@@ -6,7 +6,7 @@ import com.boostphysioclinic.domain.Physiotherapist;
 
 import java.util.List;
 import java.util.Scanner;
-
+import java.nio.charset.StandardCharsets;
 public class Main {
     public static void main(String[] args) {
         BookingSystem system = new BookingSystem();
@@ -22,7 +22,7 @@ public class Main {
         system.addPhysiotherapist(new Physiotherapist("T4", "Aiaj Uddin Bhuiyan", "987 Birch St", "555-3344", List.of("Manual Therapy", "Chiropractic")));
         system.addPhysiotherapist(new Physiotherapist("T5", "Galib Hasan", "321 Willow St", "555-4455", List.of("Hydrotherapy", "Massage")));
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
 
         while (true) {
             // Display the main menu
