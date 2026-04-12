@@ -3,14 +3,20 @@ package com.boostphysioclinic.ui;
 import com.boostphysioclinic.application.BookingSystem;
 import com.boostphysioclinic.domain.Patient;
 import com.boostphysioclinic.domain.Physiotherapist;
+import com.boostphysioclinic.infrastructure.audit.FileAuditLogger;
+import java.nio.file.Paths;
+
 
 import java.util.List;
 import java.util.Scanner;
 import java.nio.charset.StandardCharsets;
 public class Main {
     public static void main(String[] args) {
-        BookingSystem system = new BookingSystem();
-
+        FileAuditLogger auditLogger = new FileAuditLogger(Paths.get("audit.log"));
+        BookingSystem system = new BookingSystem(auditLogger);
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try { auditLogger.close(); } catch (Exception ignored) {}
+        }));
         // Pre-registered patients
         system.addPatient(new Patient("P1", "John Doe", "123 Main St", "555-1234"));
         system.addPatient(new Patient("P2", "Jane Smith", "456 Elm St", "555-5678"));
