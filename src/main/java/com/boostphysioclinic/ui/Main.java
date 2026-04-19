@@ -12,7 +12,10 @@ import java.util.Scanner;
 import java.nio.charset.StandardCharsets;
 public class Main {
     public static void main(String[] args) {
-        FileAuditLogger auditLogger = new FileAuditLogger(Paths.get("audit.log"));
+        String fileName = "audit-" + System.currentTimeMillis() + ".log";
+        var logPath = Paths.get(fileName).toAbsolutePath();
+        FileAuditLogger auditLogger = new FileAuditLogger(Paths.get(fileName), true);
+        System.out.println("Audit log file: " + logPath);
         BookingSystem system = new BookingSystem(auditLogger);
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try { auditLogger.close(); } catch (Exception ignored) {}

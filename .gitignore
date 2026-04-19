@@ -1,5 +1,7 @@
 /target/
 /audit.log
+/audit-*.log
+/evidence/
 *.zip
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/

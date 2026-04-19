@@ -20,9 +20,15 @@ public final class FileAuditLogger implements AuditLogger, AutoCloseable {
 
     private long sequence;
     private String lastHash;
+    private final boolean flushEachEvent;
 
     public FileAuditLogger(Path logFile) {
+        this(logFile, false); // default = buffered
+    }
+
+    public FileAuditLogger(Path logFile, boolean flushEachEvent) {
         try {
+            this.flushEachEvent = flushEachEvent;
             this.logFile = logFile;
 
             Path parent = logFile.toAbsolutePath().getParent();
@@ -58,7 +64,9 @@ public final class FileAuditLogger implements AuditLogger, AutoCloseable {
 
             writer.write(payload + "|" + hash);
             writer.newLine();
-            writer.flush();
+            if (flushEachEvent) {
+                writer.flush();
+            }
 
             lastHash = hash;
         } catch (IOException e) {
@@ -77,6 +85,7 @@ public final class FileAuditLogger implements AuditLogger, AutoCloseable {
 
     @Override
     public void close() throws IOException {
+        writer.flush();
         writer.close();
     }
 }
