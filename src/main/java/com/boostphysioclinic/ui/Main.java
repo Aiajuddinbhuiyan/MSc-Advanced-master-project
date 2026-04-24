@@ -5,13 +5,21 @@ import com.boostphysioclinic.domain.Patient;
 import com.boostphysioclinic.domain.Physiotherapist;
 import com.boostphysioclinic.infrastructure.audit.FileAuditLogger;
 import java.nio.file.Paths;
-
+import com.boostphysioclinic.application.persistence.PatientRepository;
+import com.boostphysioclinic.infrastructure.persistence.FlywayMigrations;
+import com.boostphysioclinic.infrastructure.persistence.JdbcPatientRepository;
 
 import java.util.List;
 import java.util.Scanner;
 import java.nio.charset.StandardCharsets;
 public class Main {
     public static void main(String[] args) {
+        String dbUrl = "jdbc:h2:file:./data/clinic;MODE=PostgreSQL;AUTO_SERVER=TRUE";
+        String dbUser = "sa";
+        String dbPass = "";
+
+        FlywayMigrations.migrate(dbUrl, dbUser, dbPass);
+        PatientRepository patientRepo = new JdbcPatientRepository(dbUrl, dbUser, dbPass);
         String fileName = "audit-" + System.currentTimeMillis() + ".log";
         var logPath = Paths.get(fileName).toAbsolutePath();
         FileAuditLogger auditLogger = new FileAuditLogger(Paths.get(fileName), true);

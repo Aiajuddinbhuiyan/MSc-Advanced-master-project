@@ -14,7 +14,6 @@
         <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
     <dependencies>
         <!-- JUnit 5 -->
         <dependency>
@@ -23,12 +22,41 @@
             <version>5.10.0</version>
             <scope>test</scope>
         </dependency>
-    </dependencies>
 
+        <!-- Flyway core (migrations) -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>10.17.0</version>
+        </dependency>
+
+        <!-- H2 only for tests (your PatientPersistence test uses it) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <version>2.2.224</version>
+
+        </dependency>
+
+        <!-- PostgreSQL driver (only needed if/when you run Postgres) -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>42.7.3</version>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Flyway Postgres support module (Flyway 10+) -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>10.17.0</version>
+            <scope>runtime</scope>
+        </dependency>
+    </dependencies>
     <build>
         <plugins>
 
-            <!-- Maven Compiler Plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -39,7 +67,6 @@
                 </configuration>
             </plugin>
 
-            <!-- Maven Assembly Plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-assembly-plugin</artifactId>
@@ -65,18 +92,15 @@
                 </executions>
             </plugin>
 
-            <!-- JaCoCo (Code Coverage) -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.11</version>
-
                 <configuration>
                     <excludes>
                         <exclude>com/boostphysioclinic/ui/*</exclude>
                     </excludes>
                 </configuration>
-
                 <executions>
                     <execution>
                         <goals>
@@ -93,7 +117,6 @@
                 </executions>
             </plugin>
 
-            <!-- PMD (Static Analysis) -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
@@ -111,7 +134,7 @@
                     </execution>
                 </executions>
             </plugin>
-            <!-- SpotBugs (Bug Detection) -->
+
             <plugin>
                 <groupId>com.github.spotbugs</groupId>
                 <artifactId>spotbugs-maven-plugin</artifactId>
