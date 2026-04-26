@@ -25,7 +25,7 @@ class AuditPerformanceTest {
      * then add @Disabled back so Maven CI stays clean.
      */
     @Test
-    @Disabled("Manual benchmark for H2 evidence - remove @Disabled to run")
+   // @Disabled("Manual benchmark for H2 evidence - remove @Disabled to run")
     void measureAuditOverheadAndStorage() throws Exception {
 
         int warmup = 200;
